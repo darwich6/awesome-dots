@@ -289,4 +289,6 @@ add-zsh-hook precmd automatically_activate_python_venv
 fastfetch
 
 # mise version manager
-eval "$(mise activate zsh)"
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi

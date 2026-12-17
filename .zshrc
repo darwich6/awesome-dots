@@ -1,5 +1,5 @@
-source "${${(%):-%N}:A:h}/.zsh_base.zsh"
 export PATH="$HOME/.local/bin:$PATH"
+source "${${(%):-%N}:A:h}/.zsh_base.zsh"
 if [[ -d "$HOME/github/monorepo/bin" ]]; then
   export PATH="$HOME/github/monorepo/bin:$PATH"
 fi
