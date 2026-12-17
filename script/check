@@ -85,9 +85,11 @@ def neovim(repo_only):
     ]
     if not repo_only and Path('/etc/NIXOS').exists(): commands += ['nixd', 'nixfmt']
     if not repo_only and sys.platform == 'darwin': commands += ['tree-sitter']
-    # Loadfile compiles Lua without executing config, plugins, downloads or LSPs.
+    # Execute core settings too, so invalid option values fail without loading plugins.
     # Running the installed nvim wrapper also sees Nix's editor-only PATH additions.
-    script = '''local files = vim.json.decode([==[%s]==])
+    script = '''dofile("nvim/options.lua")
+dofile("nvim/keymap.lua")
+local files = vim.json.decode([==[%s]==])
 local commands = vim.json.decode([==[%s]==])
 local errors = {}
 for _, file in ipairs(files) do
@@ -102,7 +104,7 @@ if #errors > 0 then error(table.concat(errors, "\\n")) end
     with tempfile.TemporaryDirectory(prefix='awesome-dots-check-') as temp:
         path = Path(temp) / 'check.lua'
         path.write_text(script)
-        run('Lua syntax' + ('' if repo_only else ' and editor tool availability'),
+        run('Lua syntax and core settings' + ('' if repo_only else ' and editor tool availability'),
             ['nvim', '--headless', '-u', 'NONE', '-i', 'NONE', '-n', '-l', str(path)])
 
 

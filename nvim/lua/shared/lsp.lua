@@ -1,13 +1,11 @@
 return function()
-  vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
-  -- Use new vim.lsp.enable API (Neovim 0.11+)
   local servers = { "lua_ls", "pyright", "gopls", "ts_ls", "bashls", "yamlls", "dockerls", "eslint" }
   if vim.g.awesome_dots_nix then
+    -- Home Manager can run this before Blink's plugin script registers capabilities.
+    vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
     table.insert(servers, "nixd")
   end
-  for _, server in ipairs(servers) do
-    vim.lsp.enable(server)
-  end
+  vim.lsp.enable(servers)
   -- Show diagnostics on hover
   vim.api.nvim_create_autocmd("CursorHold", {
     callback = function()

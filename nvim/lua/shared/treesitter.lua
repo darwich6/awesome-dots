@@ -1,6 +1,6 @@
 local M = {}
 function M.highlight(buf)
-  if not vim.api.nvim_buf_is_valid(buf) then
+  if not vim.api.nvim_buf_is_valid(buf) or vim.bo[buf].filetype == "alpha" then
     return
   end
   local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)

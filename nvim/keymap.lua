@@ -22,10 +22,6 @@ nnoremap("<Esc>", ":noh<CR>")
 -- Open terminal
 nnoremap("<leader>t", ":terminal<CR>")
 
--- Telescope
-nnoremap("<leader>ff", ":Telescope find_files<CR>")
-nnoremap("<leader>fg", ":Telescope live_grep<CR>")
-
 -- Open new tab
 nnoremap("<leader><C-t>", ":tabnew<CR>")
 

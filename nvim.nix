@@ -21,9 +21,10 @@
         require("platform_nix")
       '';
       plugins = with pkgs.vimPlugins; [
-        plenary-nvim nui-nvim vim-suda telescope-nvim nvim-web-devicons vim-just
+        plenary-nvim nui-nvim telescope-nvim nvim-web-devicons
+        { plugin = vim-suda; optional = true; }
         nvim-autopairs nvim-surround neo-tree-nvim lualine-nvim
-        indent-blankline-nvim blink-cmp go-nvim gitsigns-nvim dracula-nvim
+        blink-cmp go-nvim gitsigns-nvim dracula-nvim
         alpha-nvim conform-nvim nvim-lspconfig which-key-nvim
         # Nix provides matching parsers/queries; shared code uses native highlighting.
         nvim-treesitter.withAllGrammars

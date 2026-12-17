@@ -2,24 +2,16 @@ return function()
   local colors = {
     bg = "#202328",
     fg = "#bbc2cf",
-    yellow = "#ECBE7B",
-    cyan = "#008080",
-    green = "#98be65",
-    orange = "#FF8800",
-    violet = "#a9a1e1",
     magenta = "#c678dd",
     blue = "#51afef",
-    red = "#ec5f67",
   }
-  local mode_color = {
-    n = colors.red,
-    i = colors.green,
-    v = colors.blue,
-    V = colors.blue,
-    c = colors.magenta,
-    R = colors.violet,
-    t = colors.red,
-  }
+  local function git_diff()
+    local status = vim.b.gitsigns_status_dict
+    if status then
+      return { added = status.added, modified = status.changed, removed = status.removed }
+    end
+  end
+
   require("lualine").setup({
     options = {
       component_separators = "",
@@ -39,20 +31,12 @@ return function()
           color = { fg = colors.blue },
           padding = { left = 0 },
         },
-        {
-          function()
-            return ""
-          end,
-          color = function()
-            return { fg = mode_color[vim.fn.mode()] or colors.red }
-          end,
-        },
         { "filename", color = { fg = colors.magenta, gui = "bold" } },
         "location",
         "progress",
         { "diagnostics", sources = { "nvim_diagnostic" } },
       },
-      lualine_x = { "encoding", "filetype", "branch", "diff" },
+      lualine_x = { "encoding", "filetype", "branch", { "diff", source = git_diff } },
     },
   })
 end
